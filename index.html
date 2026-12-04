@@ -1,0 +1,1268 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Actividad 4 - Hilos Encantados | jQuery</title>
+<link rel="stylesheet" href="https://cdn.datatables.net/1.13.8/css/jquery.dataTables.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.dataTables.min.css">
+<link rel="stylesheet" href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.dataTables.min.css">
+<style>
+body{margin:0;background:#18092b;color:#fff;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif}
+.actividad{padding:20px 14px;margin:0 auto 28px;position:relative;isolation:isolate;border-bottom:3px solid #ffd700;min-height:240px}
+.actividad img, .actividad video{max-width:100%}
+.actividad table{width:100%}
+#actividad-01 {
+    --morado-oscuro: #18092b;
+    --panel: rgba(36, 14, 64, 0.92);
+    --tarjeta: rgba(65, 25, 110, 0.92);
+    --fucsia: #d81b60;
+    --dorado: #ffd700;
+    --blanco: #ffffff;
+}
+
+#actividad-01 * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+#actividad-01 {
+    background-image: linear-gradient(rgba(20, 10, 35, 0.68), rgba(20, 10, 35, 0.8)), url("recursos/aurora1.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--blanco);
+    padding: 20px;
+}
+
+#actividad-01 .encabezado, #actividad-01 .pie {
+    background-color: var(--panel);
+    border: 2px solid var(--dorado);
+    border-radius: 15px;
+    padding: 20px;
+    max-width: 1150px;
+    margin: 0 auto 20px auto;
+    text-align: center;
+}
+
+#actividad-01 .encabezado h1 {
+    color: var(--dorado);
+    margin-bottom: 8px;
+}
+
+#actividad-01 code {
+    background-color: var(--morado-oscuro);
+    color: #ff80ab;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+#actividad-01 .botones-jq {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+#actividad-01 button {
+    background-color: var(--fucsia);
+    color: var(--blanco);
+    border: 1px solid var(--dorado);
+    padding: 10px 16px;
+    border-radius: 20px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#actividad-01 button:hover {
+    background-color: var(--dorado);
+    color: var(--morado-oscuro);
+}
+
+#actividad-01 .contenedor {
+    max-width: 1150px;
+    margin: 0 auto 20px auto;
+}
+
+#actividad-01 .grid-personajes {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+#actividad-01 .tarjeta {
+    background-color: var(--tarjeta);
+    border: 2px solid #ba68c8;
+    border-radius: 14px;
+    padding: 15px;
+    text-align: center;
+}
+
+/* Clase agregada dinámicamente con .addClass() */
+#actividad-01 .tarjeta.resaltada {
+    background-color: #4a148c;
+    border: 3px solid var(--dorado);
+    box-shadow: 0 0 20px rgba(255, 215, 0, 0.75);
+    transform: translateY(-4px);
+}
+
+#actividad-01 .tarjeta img {
+    width: 100%;
+    height: 210px;
+    object-fit: cover;
+    border-radius: 10px;
+    border-bottom: 2px solid var(--dorado);
+    margin-bottom: 10px;
+}
+
+#actividad-01 .tarjeta h3 {
+    color: var(--dorado);
+    margin-bottom: 5px;
+}
+#actividad-02 {
+    --morado-oscuro: #18092b;
+    --panel: rgba(36, 14, 64, 0.92);
+    --item-bg: rgba(65, 25, 110, 0.92);
+    --fucsia: #d81b60;
+    --dorado: #ffd700;
+    --blanco: #ffffff;
+}
+
+#actividad-02 * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+#actividad-02 {
+    background-image: linear-gradient(rgba(20, 10, 35, 0.68), rgba(20, 10, 35, 0.8)), url("recursos/cenicienta1.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--blanco);
+    padding: 20px;
+}
+
+#actividad-02 .encabezado, #actividad-02 .pie {
+    background-color: var(--panel);
+    border: 2px solid var(--dorado);
+    border-radius: 15px;
+    padding: 20px;
+    max-width: 1100px;
+    margin: 0 auto 20px auto;
+    text-align: center;
+}
+
+#actividad-02 .encabezado h1 {
+    color: var(--dorado);
+    margin-bottom: 6px;
+}
+
+#actividad-02 .contenedor-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 0 auto 20px auto;
+}
+
+#actividad-02 .panel {
+    background-color: var(--panel);
+    border: 2px solid var(--dorado);
+    border-radius: 15px;
+    padding: 22px;
+}
+
+#actividad-02 h2 {
+    color: var(--dorado);
+    margin-bottom: 15px;
+}
+
+#actividad-02 .campo {
+    margin-bottom: 14px;
+}
+
+#actividad-02 .campo label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+#actividad-02 .campo input, #actividad-02 .campo select {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 2px solid #ba68c8;
+    background-color: var(--morado-oscuro);
+    color: var(--blanco);
+    font-size: 1rem;
+}
+
+#actividad-02 .campo small {
+    color: #f8bbd0;
+    display: block;
+    margin-top: 4px;
+}
+
+#actividad-02 .alerta {
+    color: #ff5252;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+#actividad-02 button {
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 1px solid var(--dorado);
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--blanco);
+    margin-bottom: 8px;
+}
+
+#actividad-02 .btn-primario { background-color: var(--fucsia); width: 100%; }
+#actividad-02 .btn-secundario { background-color: #6a1b9a; width: 100%; }
+#actividad-02 .btn-dorado { background-color: var(--dorado); color: var(--morado-oscuro); }
+#actividad-02 .btn-eliminar {
+    background-color: #c62828;
+    padding: 6px 12px;
+    margin-bottom: 0;
+}
+
+#actividad-02 .cabecera-lista {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    border-bottom: 1px solid var(--dorado);
+    padding-bottom: 10px;
+    margin-bottom: 15px;
+}
+
+#actividad-02 .lista-items {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+#actividad-02 .item-tejido {
+    background-color: var(--item-bg);
+    border: 1px solid #ba68c8;
+    border-radius: 10px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+#actividad-02 .item-tejido.destacado-urgente {
+    border: 2px solid var(--dorado);
+    background-color: #4a148c;
+    box-shadow: 0 0 12px rgba(255, 215, 0, 0.5);
+}
+#actividad-03 {
+    --morado-oscuro: #18092b;
+    --panel: rgba(36, 14, 64, 0.92);
+    --tarjeta: rgba(65, 25, 110, 0.92);
+    --fucsia: #d81b60;
+    --dorado: #ffd700;
+    --blanco: #ffffff;
+}
+
+#actividad-03 * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+#actividad-03 {
+    background-image: linear-gradient(rgba(20, 10, 35, 0.68), rgba(20, 10, 35, 0.8)), url("recursos/aurora1.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--blanco);
+    padding: 20px;
+}
+
+#actividad-03 .encabezado, #actividad-03 .pie {
+    background-color: var(--panel);
+    border: 2px solid var(--dorado);
+    border-radius: 15px;
+    padding: 20px;
+    max-width: 1150px;
+    margin: 0 auto 20px auto;
+    text-align: center;
+}
+
+#actividad-03 .encabezado h1 {
+    color: var(--dorado);
+    margin-bottom: 8px;
+}
+
+#actividad-03 code {
+    background-color: var(--morado-oscuro);
+    color: #ff80ab;
+    padding: 2px 6px;
+    border-radius: 4px;
+}
+
+#actividad-03 .controles {
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+#actividad-03 button {
+    padding: 10px 18px;
+    border-radius: 20px;
+    border: 1px solid var(--dorado);
+    font-weight: bold;
+    cursor: pointer;
+    color: var(--blanco);
+}
+
+#actividad-03 .btn-primario { background-color: var(--fucsia); }
+#actividad-03 .btn-secundario { background-color: #6a1b9a; }
+
+#actividad-03 button:hover {
+    background-color: var(--dorado);
+    color: var(--morado-oscuro);
+}
+
+#actividad-03 .contenedor {
+    max-width: 1150px;
+    margin: 0 auto 20px auto;
+}
+
+#actividad-03 .estado-box {
+    background-color: var(--panel);
+    border: 2px dashed var(--dorado);
+    border-radius: 12px;
+    padding: 14px;
+    text-align: center;
+    font-weight: bold;
+    color: var(--dorado);
+    margin-bottom: 20px;
+}
+
+#actividad-03 .estado-box.cargando {
+    border-color: #40c4ff;
+    color: #40c4ff;
+}
+
+#actividad-03 .estado-box.error {
+    border-color: #ff5252;
+    color: #ff5252;
+    background-color: rgba(183, 28, 28, 0.25);
+}
+
+#actividad-03 .grid-ajax {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 20px;
+}
+
+#actividad-03 .card-jq {
+    background-color: var(--tarjeta);
+    border: 2px solid #ba68c8;
+    border-radius: 14px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+#actividad-03 .card-jq img {
+    width: 100%;
+    height: 215px;
+    object-fit: cover;
+    border-bottom: 2px solid var(--dorado);
+}
+
+#actividad-03 .card-jq-body {
+    padding: 15px;
+    text-align: center;
+}
+
+#actividad-03 .card-jq-body h3 {
+    color: var(--dorado);
+    margin-bottom: 6px;
+}
+
+#actividad-03 .card-jq-body p {
+    font-size: 0.9rem;
+    color: #f3e5f5;
+}
+#actividad-04 {
+    --morado-oscuro: #18092b;
+    --panel: rgba(36, 14, 64, 0.94);
+    --dorado: #ffd700;
+    --blanco: #ffffff;
+}
+
+#actividad-04 * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+#actividad-04 {
+    background-image: linear-gradient(rgba(20, 10, 35, 0.7), rgba(20, 10, 35, 0.82)), url("recursos/aurora1.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--blanco);
+    padding: 20px;
+}
+
+#actividad-04 .encabezado, #actividad-04 .pie, #actividad-04 .panel-tabla {
+    background-color: var(--panel);
+    border: 2px solid var(--dorado);
+    border-radius: 15px;
+    padding: 22px;
+    max-width: 1150px;
+    margin: 0 auto 20px auto;
+}
+
+#actividad-04 .encabezado, #actividad-04 .pie {
+    text-align: center;
+}
+
+#actividad-04 .encabezado h1 {
+    color: var(--dorado);
+    margin-bottom: 6px;
+}
+
+/* Ajustes visuales para que DataTables contraste con el tema oscuro */
+#actividad-04 .dataTables_wrapper {
+    color: var(--blanco);
+}
+
+#actividad-04 .dataTables_wrapper .dataTables_filter input, #actividad-04 .dataTables_wrapper .dataTables_length select {
+    background-color: var(--morado-oscuro);
+    color: var(--blanco);
+    border: 1px solid var(--dorado);
+    border-radius: 6px;
+    padding: 5px 8px;
+}
+
+#actividad-04 table.dataTable thead th {
+    background-color: #6a1b9a;
+    color: var(--dorado);
+    border-bottom: 2px solid var(--dorado);
+}
+
+#actividad-04 table.dataTable tbody tr {
+    background-color: rgba(54, 23, 92, 0.85);
+}
+
+#actividad-04 table.dataTable tbody tr:hover {
+    background-color: rgba(216, 27, 96, 0.45);
+}
+
+#actividad-04 .dataTables_wrapper .dataTables_paginate .paginate_button {
+    color: var(--blanco) !important;
+}
+
+#actividad-04 .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: var(--dorado) !important;
+    color: var(--morado-oscuro) !important;
+    border: 1px solid var(--dorado) !important;
+    font-weight: bold;
+}
+#actividad-05 {
+    --morado-oscuro: #18092b;
+    --panel: rgba(36, 14, 64, 0.94);
+    --fucsia: #d81b60;
+    --dorado: #ffd700;
+    --blanco: #ffffff;
+    --suave: #e1bee7;
+}
+
+#actividad-05 * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+#actividad-05 {
+    background-image: linear-gradient(rgba(20, 10, 35, 0.72), rgba(20, 10, 35, 0.85)), url("recursos/aurora1.jpeg");
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    color: var(--blanco);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+#actividad-05 .contenedor {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+    width: 100%;
+}
+
+#actividad-05 main {
+    flex: 1;
+    padding: 1.5rem 0;
+}
+
+#actividad-05 .navbar {
+    background-color: rgba(24, 9, 43, 0.95);
+    border-bottom: 2px solid var(--dorado);
+    padding: 1.2rem 0;
+}
+
+#actividad-05 .nav-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+#actividad-05 .navbar h1 {
+    color: var(--dorado);
+    font-size: 1.6rem;
+}
+
+#actividad-05 .navbar p {
+    color: var(--suave);
+    font-size: 0.95rem;
+}
+
+#actividad-05 .insignia-rae {
+    background-color: var(--fucsia);
+    border: 2px solid var(--dorado);
+    padding: 0.5rem 1.1rem;
+    border-radius: 999px;
+    font-weight: bold;
+}
+
+#actividad-05 .panel-principal {
+    background-color: var(--panel);
+    border: 2px solid var(--dorado);
+    border-radius: 15px;
+    padding: 22px;
+}
+
+#actividad-05 .cabecera-panel {
+    margin-bottom: 18px;
+    border-bottom: 1px solid rgba(255, 215, 0, 0.35);
+    padding-bottom: 12px;
+}
+
+#actividad-05 .cabecera-panel h2 {
+    color: var(--dorado);
+    margin-bottom: 4px;
+}
+
+/* Estilos para botones de exportación (Excel, PDF, CSV, Imprimir) */
+#actividad-05 .dt-buttons {
+    margin-bottom: 12px;
+}
+
+#actividad-05 button.dt-button {
+    background: var(--fucsia) !important;
+    color: var(--blanco) !important;
+    border: 1px solid var(--dorado) !important;
+    border-radius: 20px !important;
+    font-weight: bold !important;
+    padding: 6px 14px !important;
+}
+
+#actividad-05 button.dt-button:hover {
+    background: var(--dorado) !important;
+    color: var(--morado-oscuro) !important;
+}
+
+/* Controles de búsqueda y longitud */
+#actividad-05 .dataTables_wrapper {
+    color: var(--blanco);
+}
+
+#actividad-05 .dataTables_wrapper .dataTables_filter input, #actividad-05 .dataTables_wrapper .dataTables_length select {
+    background-color: var(--morado-oscuro);
+    color: var(--blanco);
+    border: 1px solid var(--dorado);
+    border-radius: 6px;
+    padding: 5px 8px;
+}
+
+#actividad-05 table.dataTable thead th {
+    background-color: #6a1b9a;
+    color: var(--dorado);
+    border-bottom: 2px solid var(--dorado);
+}
+
+#actividad-05 table.dataTable tbody tr {
+    background-color: rgba(54, 23, 92, 0.88);
+}
+
+#actividad-05 table.dataTable tbody tr:hover {
+    background-color: rgba(216, 27, 96, 0.45);
+}
+
+#actividad-05 .miniatura-tabla {
+    width: 48px;
+    height: 48px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--dorado);
+}
+
+#actividad-05 .badge-estado {
+    background-color: #2e7d32;
+    color: #ffffff;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-size: 0.85rem;
+    font-weight: bold;
+}
+
+#actividad-05 .dataTables_wrapper .dataTables_paginate .paginate_button {
+    color: var(--blanco) !important;
+}
+
+#actividad-05 .dataTables_wrapper .dataTables_paginate .paginate_button.current {
+    background: var(--dorado) !important;
+    color: var(--morado-oscuro) !important;
+    border: 1px solid var(--dorado) !important;
+    font-weight: bold;
+}
+
+#actividad-05 .pie {
+    background-color: rgba(24, 9, 43, 0.95);
+    border-top: 2px solid var(--dorado);
+    padding: 1rem 0;
+    text-align: center;
+    font-size: 0.9rem;
+}
+</style></head><body><header style="text-align:center;padding:24px;background:#18092b;color:#ffd700"><h1>Hilos Encantados</h1><p>Actividad 4 - Ejercicios integrados de jQuery y DataTables</p><p style="color:#fff">GP-JQ-01 a GP-JQ-05</p></header>
+<section id="actividad-01" class="actividad actividad-01">
+<header class="encabezado">
+<h1>Hilos Encantados: Efectos y Selectores con jQuery</h1>
+<p id="subtitulo">Demostración de <code>.show()</code>, <code>.hide()</code>, <code>.toggle()</code>, <code>.fadeIn()</code>, <code>.fadeOut()</code> y <code>.addClass()</code>.</p>
+<div class="botones-jq">
+<button id="btn-ocultar">Ocultar Galería (.hide)</button>
+<button id="btn-mostrar">Mostrar Galería (.show)</button>
+<button id="btn-toggle">Alternar Maléfica (.toggle)</button>
+<button id="btn-fade">Desvanecer / Aparecer Mulán (.fadeToggle)</button>
+<button id="btn-estilo">Resaltar Tarjetas (.addClass / .removeClass)</button>
+</div>
+</header>
+<main class="contenedor">
+<section class="grid-personajes" id="galeria-jq">
+<article class="tarjeta" id="card-mulan">
+<img alt="Princesa Mulán amigurumi" src="recursos/mulan1.jpeg"/>
+<h3>Princesa Mulán</h3>
+<p>Tejida punto por punto en hilo algodón.</p>
+</article>
+<article class="tarjeta" id="card-mushu">
+<img alt="Dragón Mushu amigurumi" src="recursos/mushu1.jpeg"/>
+<h3>Dragón Mushu</h3>
+<p>Guardián de la familia Fa.</p>
+</article>
+<article class="tarjeta" id="card-malefica">
+<img alt="Maléfica amigurumi" src="recursos/malefica1.jpeg"/>
+<h3>Maléfica</h3>
+<p>Edición especial de villana con capa.</p>
+</article>
+<article class="tarjeta" id="card-rapunzel">
+<img alt="Princesa Rapunzel amigurumi" src="recursos/rapuncel1.jpeg"/>
+<h3>Princesa Rapunzel</h3>
+<p>Trenza floral tejida a mano.</p>
+</article>
+</section>
+</main>
+<footer class="pie">
+<p>© 2026 - Hilos Encantados | Evidencia GP-JQ-01 (jQuery).</p>
+</footer>
+ 1. Inclusión obligatoria de jQuery desde CDN antes de nuestro script 
+ 2. Nuestro archivo JavaScript con jQuery 
+</section>
+<hr style="border:0;border-top:2px solid #ffd700;margin:0">
+<section id="actividad-02" class="actividad actividad-02">
+<header class="encabezado">
+<h1>Hilos Encantados: Gestor de Encargos con jQuery</h1>
+<p id="estado-dom">Registra, filtra y gestiona los amigurumis pendientes por tejer.</p>
+</header>
+<main class="contenedor-grid">
+<!-- Panel de registro con eventos .on('submit') y .on('input') -->
+<section class="panel">
+<h2>Nuevo Encargo</h2>
+<form id="form-jquery">
+<div class="campo">
+<label for="input-personaje">Personaje a tejer:</label>
+<input id="input-personaje" placeholder="Ej. Princesa Mulán con Mushu" required="" type="text"/>
+<small id="contador-letras">0 caracteres</small>
+</div>
+<div class="campo">
+<label for="select-prioridad">Prioridad de entrega:</label>
+<select id="select-prioridad">
+<option value="Normal">Normal (5 días hábiles)</option>
+<option value="Urgente">Urgente (Regalo de cumpleaños)</option>
+</select>
+</div>
+<div class="alerta" id="mensaje-validacion"></div>
+<button class="btn-primario" type="submit">Agregar al Final (.append)</button>
+<button class="btn-secundario" id="btn-agregar-inicio" type="button">Agregar como Prioritario (.prepend)</button>
+</form>
+</section>
+<!-- Panel de lista dinámica con .each() y .remove() -->
+<section class="panel">
+<div class="cabecera-lista">
+<h2>Cola de Tejido (<span id="total-encargos">2</span>)</h2>
+<button class="btn-dorado" id="btn-resaltar-urgentes" type="button">Resaltar Urgentes (.each)</button>
+</div>
+<ul class="lista-items" id="lista-tejido">
+<li class="item-tejido" data-prioridad="Urgente">
+<span><strong>Maléfica + Cuervo</strong> — <em>Prioridad: Urgente</em></span>
+<button class="btn-eliminar" type="button">Eliminar</button>
+</li>
+<li class="item-tejido" data-prioridad="Normal">
+<span><strong>Rapunzel + Pascal</strong> — <em>Prioridad: Normal</em></span>
+<button class="btn-eliminar" type="button">Eliminar</button>
+</li>
+</ul>
+</section>
+</main>
+<footer class="pie">
+<p>© 2026 - Hilos Encantados | Evidencia GP-JQ-02 (DOM y Eventos con jQuery).</p>
+</footer>
+</section>
+<hr style="border:0;border-top:2px solid #ffd700;margin:0">
+<section id="actividad-03" class="actividad actividad-03">
+<header class="encabezado">
+<h1>Hilos Encantados: Catálogo vía Ajax con jQuery</h1>
+<p>Consumo asíncrono de datos JSON utilizando <code>$.ajax()</code> con manejo de <code>success</code> y <code>error</code>.</p>
+<div class="controles">
+<button class="btn-primario" id="btn-cargar-ajax" type="button">Cargar Personajes ($.ajax)</button>
+<button class="btn-secundario" id="btn-error-ajax" type="button">Simular Error de Red (error)</button>
+</div>
+</header>
+<main class="contenedor">
+<!-- Banner de estado de la petición Ajax -->
+<div class="estado-box" id="estado-ajax" role="status">
+            Haz clic en "Cargar Personajes ($.ajax)" para iniciar la petición al servidor.
+        </div>
+<!-- Contenedor donde jQuery insertará las tarjetas JSON -->
+<section class="grid-ajax" id="contenedor-ajax"></section>
+</main>
+<footer class="pie">
+<p>© 2026 - Hilos Encantados | Evidencia GP-JQ-03 (Ajax con jQuery).</p>
+</footer>
+ CDN oficial de jQuery 
+</section>
+<hr style="border:0;border-top:2px solid #ffd700;margin:0">
+<section id="actividad-04" class="actividad actividad-04">
+<header class="encabezado">
+<h1>Hilos Encantados: Inventario con DataTables.js</h1>
+<p>Busca por personaje, ordena por precio o altura y navega por páginas automáticamente.</p>
+</header>
+<main class="contenedor">
+<section class="panel-tabla">
+<!-- 2. Tabla estructurada con <thead> y <tbody> e id único -->
+<table class="display" id="tablaAmigurumis" style="width:100%">
+<thead>
+<tr>
+<th>Código</th>
+<th>Personaje</th>
+<th>Colección</th>
+<th>Altura (cm)</th>
+<th>Precio (COP)</th>
+<th>Estado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AMI-01</td>
+<td>Princesa Mulán</td>
+<td>Princesas</td>
+<td>25</td>
+<td>$55.000</td>
+<td>Disponible</td>
+</tr>
+<tr>
+<td>AMI-02</td>
+<td>Dragón Mushu</td>
+<td>Compañeros</td>
+<td>22</td>
+<td>$45.000</td>
+<td>Disponible</td>
+</tr>
+<tr>
+<td>AMI-03</td>
+<td>Maléfica</td>
+<td>Villanos</td>
+<td>28</td>
+<td>$65.000</td>
+<td>Disponible</td>
+</tr>
+<tr>
+<td>AMI-04</td>
+<td>Princesa Rapunzel</td>
+<td>Princesas</td>
+<td>25</td>
+<td>$60.000</td>
+<td>Disponible</td>
+</tr>
+<tr>
+<td>AMI-05</td>
+<td>Camaleón Pascal</td>
+<td>Compañeros</td>
+<td>15</td>
+<td>$35.000</td>
+<td>Disponible</td>
+</tr>
+<tr>
+<td>AMI-06</td>
+<td>Úrsula</td>
+<td>Villanos</td>
+<td>27</td>
+<td>$65.000</td>
+<td>Bajo pedido</td>
+</tr>
+<tr>
+<td>AMI-07</td>
+<td>Princesa Ariel</td>
+<td>Princesas</td>
+<td>24</td>
+<td>$55.000</td>
+<td>Disponible</td>
+</tr>
+<tr>
+<td>AMI-08</td>
+<td>Princesa Bella</td>
+<td>Princesas</td>
+<td>25</td>
+<td>$58.000</td>
+<td>Disponible</td>
+</tr>
+<tr>
+<td>AMI-09</td>
+<td>Moana</td>
+<td>Princesas</td>
+<td>24</td>
+<td>$56.000</td>
+<td>Disponible</td>
+</tr>
+<tr>
+<td>AMI-10</td>
+<td>Princesa Tiana</td>
+<td>Princesas</td>
+<td>25</td>
+<td>$58.000</td>
+<td>Bajo pedido</td>
+</tr>
+<tr>
+<td>AMI-11</td>
+<td>Mérida (Valiente)</td>
+<td>Princesas</td>
+<td>25</td>
+<td>$60.000</td>
+<td>Disponible</td>
+</tr>
+<tr>
+<td>AMI-12</td>
+<td>Mike Wazowski</td>
+<td>Pixar</td>
+<td>20</td>
+<td>$48.000</td>
+<td>Disponible</td>
+</tr>
+<tr>
+<td>AMI-13</td>
+<td>Sulley (Monsters Inc)</td>
+<td>Pixar</td>
+<td>28</td>
+<td>$68.000</td>
+<td>Bajo pedido</td>
+</tr>
+<tr>
+<td>AMI-14</td>
+<td>Coraje el Perro Cobarde</td>
+<td>Caricaturas</td>
+<td>22</td>
+<td>$50.000</td>
+<td>Disponible</td>
+</tr>
+<tr>
+<td>AMI-15</td>
+<td>Tinker Bell</td>
+<td>Fantasía</td>
+<td>23</td>
+<td>$54.000</td>
+<td>Disponible</td>
+</tr>
+</tbody>
+</table>
+</section>
+</main>
+<footer class="pie">
+<p>© 2026 - Hilos Encantados | Evidencia GP-JQ-04 (DataTables.js).</p>
+</footer>
+ 3. jQuery y DataTables JS desde CDN en el orden correcto 
+</section>
+<hr style="border:0;border-top:2px solid #ffd700;margin:0">
+<section id="actividad-05" class="actividad actividad-05">
+<header class="navbar">
+<div class="contenedor nav-flex">
+<div>
+<h1>Hilos Encantados: Panel de Administración</h1>
+<p>Tabla dinámica alimentada por Ajax/JSON con exportación a CSV, Excel, PDF y diseño responsivo.</p>
+</div>
+<span class="insignia-rae">Proyecto Final Front-End</span>
+</div>
+</header>
+<main class="contenedor">
+<section class="panel-principal">
+<div class="cabecera-panel">
+<h2>Base de Datos de Personajes (Fuente Ajax Disney API)</h2>
+<p>Usa los botones superiores para descargar el reporte en Excel, PDF o CSV, o filtra cualquier personaje en tiempo real.</p>
+</div>
+<!-- Tabla vacía: DataTables llenará el <tbody> automáticamente vía Ajax -->
+<table class="display responsive nowrap" id="tablaAvanzada" style="width:100%">
+<thead>
+<tr>
+<th>ID</th>
+<th>Vista Previa</th>
+<th>Nombre del Personaje</th>
+<th>Película Principal</th>
+<th>Videojuego / Serie</th>
+<th>Estado Taller</th>
+</tr>
+</thead>
+<tbody></tbody>
+</table>
+</section>
+</main>
+<footer class="pie">
+<div class="contenedor">
+<p>© 2026 - Hilos Encantados Amigurumis | Evidencia Integradora GP-JQ-05 - Análisis y Desarrollo de Software (SENA).</p>
+</div>
+</footer>
+ 2. Librerías JS en orden: jQuery -> DataTables -> Extensiones (Buttons, JSZip, pdfmake, Responsive) 
+ Nuestro script de configuración 
+</section>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="https://cdn.datatables.net/1.13.8/js/jquery.dataTables.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/pdfmake.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdfmake/0.2.7/vfs_fonts.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+<script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
+<script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+<script>
+// ===== GP-JQ-01 =====
+(function () {
+// Ejecutar el código únicamente cuando el DOM esté completamente cargado
+jQuery(function () {
+    const root = document.querySelector("#actividad-01");
+    const $ = (selector) => typeof selector === "string" ? jQuery(root).find(selector) : jQuery(selector);
+    $.ajax = jQuery.ajax.bind(jQuery);
+    $.each = jQuery.each.bind(jQuery);
+    let resaltadoActivo = false;
+
+    // 1. Modificar estilos iniciales con .css()
+    $("#subtitulo").css("color", "#f8bbd0");
+
+    // 2. Efecto .hide() para ocultar toda la galería
+    $("#btn-ocultar").click(function () {
+        $("#galeria-jq").hide(400);
+    });
+
+    // 3. Efecto .show() para volver a mostrar la galería
+    $("#btn-mostrar").click(function () {
+        $("#galeria-jq").show(400);
+    });
+
+    // 4. Efecto .toggle() sobre una tarjeta específica (Maléfica)
+    $("#btn-toggle").click(function () {
+        $("#card-malefica").toggle(500);
+    });
+
+    // 5. Efectos .fadeOut() y .fadeIn() alternados sobre Mulán
+    $("#btn-fade").click(function () {
+        if ($("#card-mulan").is(":visible")) {
+            $("#card-mulan").fadeOut(600);
+        } else {
+            $("#card-mulan").fadeIn(600);
+        }
+    });
+
+    // 6. Uso de .addClass() y .removeClass() sobre todas las tarjetas (.tarjeta)
+    $("#btn-estilo").click(function () {
+        if (!resaltadoActivo) {
+            $(".tarjeta").addClass("resaltada");
+            $(this).text("Quitar Resaltado (.removeClass)");
+            resaltadoActivo = true;
+        } else {
+            $(".tarjeta").removeClass("resaltada");
+            $(this).text("Resaltar Tarjetas (.addClass / .removeClass)");
+            resaltadoActivo = false;
+        }
+    });
+});
+})();
+// ===== GP-JQ-02 =====
+(function () {
+jQuery(function () {
+    const root = document.querySelector("#actividad-02");
+    const $ = (selector) => typeof selector === "string" ? jQuery(root).find(selector) : jQuery(selector);
+    $.ajax = jQuery.ajax.bind(jQuery);
+    $.each = jQuery.each.bind(jQuery);
+
+    // Función auxiliar para actualizar el contador usando .text()
+    function actualizarContador() {
+        const cantidad = $("#lista-tejido .item-tejido").length;
+        $("#total-encargos").text(cantidad);
+    }
+
+    // Función para construir el HTML de un nuevo elemento de lista
+    function crearElementoHTML(personaje, prioridad) {
+        return `
+            <li class="item-tejido" data-prioridad="${prioridad}">
+                <span><strong>${personaje}</strong> — <em>Prioridad: ${prioridad}</em></span>
+                <button type="button" class="btn-eliminar">Eliminar</button>
+            </li>
+        `;
+    }
+
+    // 1. Evento .on('input') para leer el valor en tiempo real con .val()
+    $("#input-personaje").on("input", function () {
+        const texto = $(this).val();
+        $("#contador-letras").text(`${texto.length} caracteres`);
+        $("#mensaje-validacion").text("");
+    });
+
+    // 2. Evento .on('submit') para agregar al final con .append()
+    $("#form-jquery").on("submit", function (event) {
+        event.preventDefault();
+
+        const personaje = $("#input-personaje").val().trim();
+        const prioridad = $("#select-prioridad").val();
+
+        if (personaje.length < 3) {
+            $("#mensaje-validacion").text("Escribe al menos 3 caracteres para el personaje.");
+            return;
+        }
+
+        // Agregar al final de la lista con .append()
+        $("#lista-tejido").append(crearElementoHTML(personaje, prioridad));
+
+        // Limpiar el campo con .val("") y actualizar textos
+        $("#input-personaje").val("");
+        $("#contador-letras").text("0 caracteres");
+        $("#estado-dom").html(`Se agregó <strong>${personaje}</strong> al final de la cola.`);
+        actualizarContador();
+    });
+
+    // 3. Evento .on('click') para insertar al inicio con .prepend()
+    $("#btn-agregar-inicio").on("click", function () {
+        const personaje = $("#input-personaje").val().trim();
+
+        if (personaje.length < 3) {
+            $("#mensaje-validacion").text("Escribe el nombre del personaje antes de agregarlo como prioritario.");
+            return;
+        }
+
+        // Insertar de primero en la lista con .prepend()
+        $("#lista-tejido").prepend(crearElementoHTML(personaje, "Urgente"));
+
+        $("#input-personaje").val("");
+        $("#contador-letras").text("0 caracteres");
+        $("#estado-dom").html(`¡<strong>${personaje}</strong> se insertó al principio como prioritario!`);
+        actualizarContador();
+    });
+
+    // 4. Delegación de eventos .on('click') para eliminar elementos dinámicos con .remove()
+    $("#lista-tejido").on("click", ".btn-eliminar", function () {
+        $(this).closest(".item-tejido").remove();
+        $("#estado-dom").text("Encargo eliminado de la lista.");
+        actualizarContador();
+    });
+
+    // 5. Recorrer múltiples elementos a la vez con .each()
+    $("#btn-resaltar-urgentes").on("click", function () {
+        let urgentesEncontrados = 0;
+
+        $("#lista-tejido .item-tejido").each(function () {
+            const prioridad = $(this).attr("data-prioridad");
+            if (prioridad === "Urgente") {
+                $(this).toggleClass("destacado-urgente");
+                urgentesEncontrados++;
+            }
+        });
+
+        $("#estado-dom").text(`Se recorrió la lista con .each(): ${urgentesEncontrados} encargo(s) urgente(s) alternados.`);
+    });
+});
+})();
+// ===== GP-JQ-03 =====
+(function () {
+jQuery(function () {
+    const root = document.querySelector("#actividad-03");
+    const $ = (selector) => typeof selector === "string" ? jQuery(root).find(selector) : jQuery(selector);
+    $.ajax = jQuery.ajax.bind(jQuery);
+    $.each = jQuery.each.bind(jQuery);
+
+    // Función que ejecuta la petición Ajax con jQuery
+    function consultarApiConJQuery(urlDestino) {
+        // Estado visual de carga
+        $("#estado-ajax")
+            .removeClass("error")
+            .addClass("cargando")
+            .text("Cargando datos mediante $.ajax()... Por favor espera.");
+
+        $("#contenedor-ajax").empty();
+
+        // Petición Ajax configurada según la guía
+        $.ajax({
+            url: urlDestino,
+            method: "GET",
+            dataType: "json",
+            success: function (respuesta) {
+                const personajes = respuesta.data;
+
+                $("#estado-ajax")
+                    .removeClass("cargando error")
+                    .text(`¡Petición exitosa! Se obtuvieron ${personajes.length} personajes en formato JSON.`);
+
+                // Recorrer los datos JSON con $.each() y generar el HTML dinámicamente
+                $.each(personajes, function (indice, personaje) {
+                    const imagen = personaje.imageUrl || "recursos/mushu1.jpeg";
+                    const pelicula = (personaje.films && personaje.films.length > 0)
+                        ? personaje.films[0]
+                        : "Clásico de colección";
+
+                    const tarjetaHTML = `
+                        <article class="card-jq">
+                            <img src="${imagen}" alt="Personaje ${personaje.name}" loading="lazy">
+                            <div class="card-jq-body">
+                                <h3>${personaje.name}</h3>
+                                <p><strong>Película:</strong> ${pelicula}</p>
+                            </div>
+                        </article>
+                    `;
+
+                    $("#contenedor-ajax").append(tarjetaHTML);
+                });
+            },
+            error: function (jqXHR, textStatus, errorThrown) {
+                console.error("Error Ajax:", textStatus, errorThrown);
+                $("#estado-ajax")
+                    .removeClass("cargando")
+                    .addClass("error")
+                    .text(`Error al consultar la API (Código ${jqXHR.status}): No se pudieron cargar los datos.`);
+            }
+        });
+    }
+
+    // Botón para cargar datos reales desde la API pública de Disney
+    $("#btn-cargar-ajax").on("click", function () {
+        consultarApiConJQuery("https://api.disneyapi.dev/character?pageSize=12");
+    });
+
+    // Botón para demostrar el manejo del bloque error()
+    $("#btn-error-ajax").on("click", function () {
+        consultarApiConJQuery("https://api.disneyapi.dev/endpoint-invalido-404");
+    });
+});
+})();
+// ===== GP-JQ-04 =====
+(function () {
+jQuery(function () {
+    const root = document.querySelector("#actividad-04");
+    const $ = (selector) => typeof selector === "string" ? jQuery(root).find(selector) : jQuery(selector);
+    $.ajax = jQuery.ajax.bind(jQuery);
+    $.each = jQuery.each.bind(jQuery);
+    // Inicialización de DataTables con idioma español desde CDN oficial
+    $("#tablaAmigurumis").DataTable({
+        language: {
+            url: "https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json"
+        },
+        pageLength: 5,
+        lengthMenu: [5, 10, 15]
+    });
+});
+})();
+// ===== GP-JQ-05 =====
+(function () {
+jQuery(function () {
+    const root = document.querySelector("#actividad-05");
+    const $ = (selector) => typeof selector === "string" ? jQuery(root).find(selector) : jQuery(selector);
+    $.ajax = jQuery.ajax.bind(jQuery);
+    $.each = jQuery.each.bind(jQuery);
+    $("#tablaAvanzada").DataTable({
+        // 1. Carga de datos directamente desde fuente Ajax/JSON externa
+        ajax: {
+            url: "https://api.disneyapi.dev/character?pageSize=30",
+            dataSrc: "data" // Indica que el arreglo de registros viene dentro de la propiedad 'data' del JSON
+        },
+
+        // 2. Mapeo de columnas usando la propiedad 'data' de cada objeto JSON
+        columns: [
+            { data: "_id" },
+            {
+                data: "imageUrl",
+                orderable: false,
+                render: function (urlImagen, type, row) {
+                    const src = urlImagen || "recursos/mushu1.jpeg";
+                    return `<img src="${src}" alt="${row.name}" class="miniatura-tabla">`;
+                }
+            },
+            { data: "name" },
+            {
+                data: "films",
+                render: function (peliculas) {
+                    return (peliculas && peliculas.length > 0) ? peliculas[0] : "Colección Clásica";
+                }
+            },
+            {
+                data: "videoGames",
+                render: function (juegos) {
+                    return (juegos && juegos.length > 0) ? juegos[0] : "Edición Artesanal";
+                }
+            },
+            {
+                data: null,
+                render: function () {
+                    return `<span class="badge-estado">Patrón Disponible</span>`;
+                }
+            }
+        ],
+
+        // 3. Orden inicial personalizado (columna 2: Nombre del Personaje, ascendente)
+        order: [[2, "asc"]],
+
+        // 4. Número de registros iniciales por página
+        pageLength: 6,
+        lengthMenu: [6, 12, 30],
+
+        // 5. Activación de diseño responsivo y botones de exportación
+        responsive: true,
+        dom: "Bfrtip",
+        buttons: [
+            { extend: "csvHtml5", text: "Exportar CSV" },
+            { extend: "excelHtml5", text: "Exportar Excel" },
+            { extend: "pdfHtml5", text: "Exportar PDF" },
+            { extend: "print", text: "Imprimir" }
+        ],
+
+        // 6. Interfaz traducida al español
+        language: {
+            url: "https://cdn.datatables.net/plug-ins/1.13.8/i18n/es-ES.json"
+        }
+    });
+});
+})();
+</script></body></html>

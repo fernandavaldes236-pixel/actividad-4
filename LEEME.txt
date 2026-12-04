@@ -1,0 +1,5 @@
+ACTIVIDAD 4 - HILOS ENCANTADOS
+
+La carpeta contiene una sola página web que integra los cinco ejercicios GP-JQ-01 a GP-JQ-05. Los estilos y comportamientos de cada ejercicio están aislados para que funcionen juntos. Los recursos están reunidos en la carpeta recursos.
+
+Para abrir: haz doble clic en index.html o ábrelo con Google Chrome. Se requiere conexión a internet para cargar jQuery, DataTables y la API externa de Disney utilizada en los ejercicios.
